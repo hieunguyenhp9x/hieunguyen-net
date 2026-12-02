@@ -31,7 +31,6 @@ if (/^\/qua\//.test(trang)) fbq("track", "ViewContent", {
 content_name: "qua " + trang.split("/")[2],
 content_category: "lead_magnet"
 });
-var tenLead = /^\/qua\/[^\/]+/.test(trang) ? trang.split("/")[2] : trang;
 var daBan = false;
 function boc() {
 var g = window.gtag;
@@ -41,7 +40,7 @@ try {
 if (arguments[0] === "event" && arguments[1] === "sign_up" && !daBan) {
 daBan = true;
 fbq("track", "Lead", {
-content_name: tenLead
+content_name: trang
 });
 }
 } catch (e) {}
