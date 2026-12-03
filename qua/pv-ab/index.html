@@ -463,6 +463,84 @@ footer {
   .sach h2 {
     font-size: 21px
   }
+}
+.tac .anh {
+  width: 92px;
+  min-width: 92px
+}
+.dk-dy.nhac {
+  outline: 2px solid #e05a5a;
+  outline-offset: 4px;
+  border-radius: 6px;
+  background: rgba(224,90,90,.08)
+}
+.nut-dinh {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: block;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font: inherit;
+  font-weight: 900;
+  font-size: 16.5px;
+  letter-spacing: .03em;
+  box-shadow: 0 6px 22px rgba(0,0,0,.45);
+  cursor: pointer;
+  transition: transform .25s,opacity .25s
+}
+.nut-dinh.an {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none
+}
+body.co-nut-dinh {
+  padding-bottom: 84px
+}
+details.muc {
+  display: block;
+  cursor: pointer;
+  border-color: var(--gold)
+}
+details.muc summary {
+  list-style: none;
+  display: flex;
+  gap: 14px
+}
+details.muc summary::-webkit-details-marker {
+  display: none
+}
+details.muc .cham {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 13.5px;
+  font-weight: 700
+}
+details.muc[open] .cham {
+  display: none
+}
+details.muc .dap {
+  margin: 12px 0 0 52px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line)
+}
+details.muc .dap .nhan {
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px
+}
+details.muc .dap b {
+  font-weight: 600
 }</style>
 <script src="/assets/meta-pixel.js" defer="defer"></script>
 </head>
@@ -485,7 +563,7 @@ footer {
     </section>
     <section>
       <h2>3 trong 25 câu</h2>
-      <div class="muc"><div class="so">1</div><div><b>Good morning. Please sit down and introduce yourself.</b><span>Chào anh. Mời anh ngồi và giới thiệu bản thân đi.</span></div></div>
+      <details class="muc"><summary><div class="so">25</div><div><b>The tank was open all night. Just go in and have a quick look.</b><span>Két mở cả đêm rồi. Cứ vào nhìn nhanh một cái đi.</span><span class="cham">Câu hỏi vặn. Chạm để xem câu trả lời mẫu ▾</span></div></summary><div class="dap"><span class="nhan">Câu trả lời mẫu</span><b>No, Sir. First the officer tests the air and signs the permit. An attendant must stay at the entrance. If it is not safe, I can stop the job.</b><span>Không ạ. Trước hết sĩ quan phải đo khí và ký giấy phép. Phải có người trực ở miệng két. Thấy không an toàn thì tôi có quyền dừng việc.</span></div></details>
       <div class="muc"><div class="so">2</div><div><b>What type of ships have you worked on, and what cargo?</b><span>Anh đã làm trên những loại tàu nào, chở hàng gì?</span></div></div>
       <div class="muc"><div class="so">3</div><div><b>Why do you want to join our company?</b><span>Vì sao anh muốn vào công ty chúng tôi?</span></div></div>
       <p class="lead" style="margin:16px 0 0;font-size:14.5px">Đủ 25 câu và câu trả lời mẫu nằm trong tài liệu gửi vào email. Tên, quê, số năm, mức lương trong đáp án là mẫu, bạn đổi theo hồ sơ của mình.</p>
@@ -503,7 +581,7 @@ footer {
 
   <section>
     <h2>Nhận tài liệu</h2>
-    <p class="lead">Bạn điền tên và email, mình gửi link tài liệu vào email của bạn.</p>
+    <p class="lead">Bạn điền email, mình gửi link tài liệu vào email của bạn.</p>
     <div class="form" data-form></div>
   </section>
   </div>
@@ -517,11 +595,11 @@ footer {
 <template id="mauForm">
   <form novalidate>
     <label class="o">Tên</label>
-    <input type="text" name="ten" autocomplete="given-name" maxlength="40" placeholder="Tên của bạn">
+    <input type="text" name="ten" autocomplete="given-name" maxlength="40" placeholder="Không bắt buộc">
     <label class="o">Email nhận tài liệu</label>
     <input type="email" name="email" autocomplete="email" placeholder="ban@gmail.com">
     <div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div>
-    <label class="dk-dy"><input type="checkbox" name="dongY" required><span>Tôi đồng ý để HKD HIEUATSEA (SpeakAtSea) dùng tên và email trên để gửi tài liệu, gửi thư về cách học và app SpeakAtSea, đo lường và hiển thị quảng cáo phù hợp (Facebook, TikTok, Google, Microsoft), theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label>
+    <label class="dk-dy"><input type="checkbox" name="dongY" required><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label>
     <p class="loi"></p>
     <button type="submit">GỬI VÀO EMAIL CỦA TÔI</button>
     <p class="nho">Miễn phí. Không spam. Không thích thì bấm huỷ nhận thư bất cứ lúc nào.</p>
@@ -582,6 +660,10 @@ var f = hop.querySelector("form"), loi = hop.querySelector(".loi"), xong = hop.q
 var ten = f.ten, email = f.email, dongY = f.dongY, btn = f.querySelector("button[type=submit]");
 dongY.addEventListener("change", (function() {
 dongY.setCustomValidity("");
+if (dongY.checked) {
+dongY.closest(".dk-dy").classList.remove("nhac");
+if (loi.textContent.indexOf("ô đồng ý") > -1) baoLoi("");
+}
 }));
 var nhanGoc = btn.innerHTML;
 window.addEventListener("pageshow", (function(e) {
@@ -698,7 +780,7 @@ function guiML() {
 if (LOCAL) return Promise.resolve(true);
 var fd = new FormData;
 fd.append("fields[email]", email.value);
-fd.append("fields[name]", ten.value);
+fd.append("fields[name]", ten.value || "bạn");
 fd.append("fields[qua_v]", VIDEO || "khong-video");
 fd.append("ml-submit", "1");
 fd.append("anticsrf", "true");
@@ -728,23 +810,22 @@ var hp = f.hn_hp_7q.value;
 if (hp && Date.now() - MO_TRANG < 3e3) return;
 ten.value = ten.value.trim().replace(/\s+/g, " ").slice(0, 40);
 email.value = email.value.trim();
-if (!ten.value) {
-baoLoi("Bạn điền tên giúp mình nhé.", "ten");
-ten.focus();
-return;
-}
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value)) {
 baoLoi("Email trông chưa đúng, kiểm tra lại giúp mình.", "email");
 email.focus();
 return;
 }
-dongY.setCustomValidity(dongY.checked ? "" : "Bạn tick vào ô đồng ý giúp mình nhé.");
 if (!dongY.checked) {
-baoLoi("");
 ga("gate_loi_dongy", {
 form_location: "qua_pv_ab"
 });
-dongY.reportValidity();
+var o = dongY.closest(".dk-dy");
+o.classList.add("nhac");
+baoLoi("Bạn tích vào ô đồng ý ngay trên giúp mình nhé.");
+o.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
 return;
 }
 baoLoi("");
@@ -814,6 +895,75 @@ window.open(web, "_blank", "noopener") || (location.href = web);
 }
 }));
 }));
+})();</script>
+
+<button type="button" class="nut-dinh an">NHẬN TÀI LIỆU</button>
+
+<script>(function() {
+function ga(ev, o) {
+try {
+if (window.gtag) gtag("event", ev, o || {});
+} catch (e) {}
+}
+var TRANG = location.pathname.replace(/\//g, "_").replace(/^_|_$/g, "");
+document.querySelectorAll("details.muc").forEach((function(d) {
+d.addEventListener("toggle", (function() {
+if (d.open) ga("mo_cau_mau", {
+form_location: TRANG
+});
+}));
+}));
+var nut = document.querySelector(".nut-dinh");
+if (!nut) return;
+var hop = [].slice.call(document.querySelectorAll("[data-form]")), trongMan = 0;
+function capNhat() {
+var xong = hop.some((function(h) {
+var x = h.querySelector(".xong");
+return x && !x.hidden;
+}));
+var conXa = window.scrollY > 200;
+nut.classList.toggle("an", xong || trongMan > 0 || !conXa);
+}
+if ("IntersectionObserver" in window) {
+var io = new IntersectionObserver((function(ds) {
+ds.forEach((function(d) {
+d.target._trong = d.isIntersecting;
+}));
+trongMan = hop.filter((function(h) {
+return h._trong;
+})).length;
+capNhat();
+}), {
+threshold: .25
+});
+hop.forEach((function(h) {
+io.observe(h);
+}));
+}
+window.addEventListener("scroll", capNhat, {
+passive: true
+});
+document.addEventListener("submit", (function() {
+setTimeout(capNhat, 300);
+setTimeout(capNhat, 8500);
+}), true);
+new MutationObserver(capNhat).observe(document.body, {
+subtree: true,
+attributes: true,
+attributeFilter: [ "hidden" ]
+});
+nut.addEventListener("click", (function() {
+ga("nut_dinh_cham", {
+form_location: TRANG
+});
+var dich = hop[hop.length - 1];
+dich.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+}));
+document.body.classList.add("co-nut-dinh");
+capNhat();
 })();</script>
 </body>
 </html>
