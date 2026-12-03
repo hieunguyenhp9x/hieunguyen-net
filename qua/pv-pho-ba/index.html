@@ -258,6 +258,18 @@ ul.tick li::before {
   color: var(--text-dim);
   text-align: center
 }
+.roi a {
+  color: var(--gold)
+}
+.form .goiy {
+  color: #ffd27a;
+  font-size: 14px;
+  margin: -6px 0 12px;
+  line-height: 1.6
+}
+.form .goiy[hidden] {
+  display: none
+}
 .muc {
   display: flex;
   gap: 14px;
@@ -601,6 +613,7 @@ details.muc .dap b {
     <div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div>
     <label class="dk-dy"><input type="checkbox" name="dongY" required><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label>
     <p class="loi"></p>
+    <p class="goiy" hidden>Ý bạn là <b class="gy"></b>?<br><button type="button" class="lai" data-gy-sua>Đúng, sửa giúp mình</button> · <button type="button" class="lai" data-gy-giu>Không, email mình gõ đúng</button></p>
     <button type="submit">GỬI VÀO EMAIL CỦA TÔI</button>
     <p class="nho">Miễn phí. Không spam. Không thích thì bấm huỷ nhận thư bất cứ lúc nào.</p>
   </form>
@@ -609,7 +622,7 @@ details.muc .dap b {
     <h3>Link tài liệu đã gửi vào email của bạn</h3>
     <p>Đã gửi tới <b class="dc"></b>. Bạn mở thư từ Hiếu (hieu@hieunguyen.net), bấm vào link trong thư là đọc được.</p>
     <a class="nut" data-gmail href="https://mail.google.com/mail/u/0/#search/from%3Ahieu%40hieunguyen.net" rel="noopener">Mở Gmail &rarr;</a>
-    <p class="roi">Vài phút chưa thấy thư thì bạn xem mục Quảng cáo hoặc Spam.<br>
+    <p class="roi">Vài phút chưa thấy thư thì bạn xem cả mục Quảng cáo và Spam. 5 phút vẫn chưa thấy thì bạn <a href="https://m.me/61591261070173" target="_blank" rel="noopener">nhắn tin cho page</a>, mình xem giúp bạn.<br>
       <button type="button" class="lai" data-sua>Gõ sai email?</button></p>
   </div>
 </template>
@@ -652,6 +665,24 @@ return ("qua-pv-pho-ba|boong|" + (utm || ref || "direct")).slice(0, 250);
 } catch (e) {
 return "qua-pv-pho-ba|boong";
 }
+}
+var DUOI = [ "gmail.com", "icloud.com", "yahoo.com", "hotmail.com", "outlook.com" ];
+function kc(a, b) {
+var d = [], i, j;
+for (i = 0; i <= a.length; i++) d[i] = [ i ];
+for (j = 1; j <= b.length; j++) d[0][j] = j;
+for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+return d[a.length][b.length];
+}
+function doanSai(e) {
+var i = e.lastIndexOf("@");
+if (i < 1) return "";
+var dm = e.slice(i + 1).toLowerCase();
+if (DUOI.indexOf(dm) > -1) return "";
+for (var k = 0; k < DUOI.length; k++) {
+if (kc(dm, DUOI[k]) <= 2) return e.slice(0, i) + "@" + DUOI[k];
+}
+return "";
 }
 var mau = document.getElementById("mauForm");
 document.querySelectorAll("[data-form]").forEach((function(hop, viTri) {
@@ -703,6 +734,31 @@ ten.classList.toggle("sai", o === "ten");
 email.classList.toggle("sai", o === "email");
 }
 var roiTrang = false;
+var goiy = hop.querySelector(".goiy"), daGiu = "";
+function anGoiY() {
+goiy.hidden = true;
+}
+function hoiGoiY(gy) {
+goiy.querySelector(".gy").textContent = gy;
+goiy.hidden = false;
+baoLoi("", "email");
+ga("gate_goi_y_email", {
+form_location: location.pathname
+});
+}
+goiy.querySelector("[data-gy-sua]").addEventListener("click", (function() {
+email.value = goiy.querySelector(".gy").textContent;
+anGoiY();
+email.classList.remove("sai");
+btn.click();
+}));
+goiy.querySelector("[data-gy-giu]").addEventListener("click", (function() {
+daGiu = email.value;
+anGoiY();
+email.classList.remove("sai");
+btn.click();
+}));
+email.addEventListener("input", anGoiY);
 function hnKitDp(fd) {
 var o = {
 id: (Date.now().toString(36) + Math.random().toString(36).slice(2) + "x0x0x0x0").slice(0, 20),
@@ -813,6 +869,11 @@ email.value = email.value.trim();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value)) {
 baoLoi("Email trông chưa đúng, kiểm tra lại giúp mình.", "email");
 email.focus();
+return;
+}
+var gy = doanSai(email.value);
+if (gy && email.value !== daGiu) {
+hoiGoiY(gy);
 return;
 }
 if (!dongY.checked) {
