@@ -479,6 +479,16 @@ footer {
   width: 92px;
   min-width: 92px
 }
+.muc.khoa {
+  cursor: pointer
+}
+.muc.khoa .cham {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 13.5px;
+  font-weight: 700
+}
 .dk-dy.nhac {
   outline: 2px solid #e05a5a;
   outline-offset: 4px;
@@ -576,8 +586,8 @@ details.muc .dap b {
     <section>
       <h2>3 trong 40 câu</h2>
       <details class="muc"><summary><div class="so">40</div><div><b>Someone asks you to pump bilge water overboard through a bypass pipe. What do you do?</b><span>Có người bảo anh bơm nước la canh ra biển qua đường ống tắt. Anh làm gì?</span><span class="cham">Câu hỏi vặn. Chạm để xem câu trả lời mẫu ▾</span></div></summary><div class="dap"><span class="nhan">Câu trả lời mẫu</span><b>I refuse, because it is against the law. I report it to the Chief Engineer, and if needed, to the company&#x27;s designated person ashore (DPA).</b><span>Tôi từ chối, vì làm vậy là phạm luật. Tôi báo máy trưởng, cần thì báo thẳng người được chỉ định trên bờ (DPA) của công ty.</span></div></details>
-      <div class="muc"><div class="so">2</div><div><b>What are your main duties as an Oiler?</b><span>Làm Oiler thì anh có những việc chính nào?</span></div></div>
-      <div class="muc"><div class="so">3</div><div><b>Describe your engine room round.</b><span>Anh kể vòng đi kiểm tra buồng máy của anh đi.</span></div></div>
+      <div class="muc khoa" role="button" tabindex="0"><div class="so">2</div><div><b>What are your main duties as an Oiler?</b><span>Làm Oiler thì anh có những việc chính nào?</span><span class="cham">Câu trả lời mẫu gửi vào email. Chạm để nhận ↓</span></div></div>
+      <div class="muc khoa" role="button" tabindex="0"><div class="so">3</div><div><b>Describe your engine room round.</b><span>Anh kể vòng đi kiểm tra buồng máy của anh đi.</span><span class="cham">Câu trả lời mẫu gửi vào email. Chạm để nhận ↓</span></div></div>
       <p class="lead" style="margin:16px 0 0;font-size:14.5px">Đủ 40 câu, câu trả lời mẫu và cẩm nang xuống buồng máy nằm trong tài liệu gửi vào email. Tên, số năm, loại tàu trong đáp án là mẫu, bạn đổi theo hồ sơ của mình.</p>
     </section>
     <section>
@@ -942,7 +952,11 @@ form_location: /Android/i.test(ua) ? "android" : /iPhone|iPad/i.test(ua) ? "ios"
 });
 if (/Android/i.test(ua)) {
 e.preventDefault();
+var t0 = Date.now();
 location.href = "intent://#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+setTimeout((function() {
+if (Date.now() - t0 < 3e3 && !document.hidden) location.href = web;
+}), 1500);
 } else if (/iPhone|iPad/i.test(ua)) {
 e.preventDefault();
 var t = Date.now();
@@ -1025,6 +1039,30 @@ block: "center"
 }));
 document.body.classList.add("co-nut-dinh");
 capNhat();
+})();</script>
+<script>(function() {
+var TRANG = location.pathname.replace(/\//g, "_").replace(/^_|_$/g, "");
+function di() {
+try {
+if (window.gtag) gtag("event", "cham_cau_khoa", {
+form_location: TRANG
+});
+} catch (e) {}
+var hop = document.querySelectorAll("[data-form]"), dich = hop[hop.length - 1];
+if (dich) dich.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+}
+document.querySelectorAll(".muc.khoa").forEach((function(m) {
+m.addEventListener("click", di);
+m.addEventListener("keydown", (function(e) {
+if (e.key === "Enter" || e.key === " ") {
+e.preventDefault();
+di();
+}
+}));
+}));
 })();</script>
 </body>
 </html>

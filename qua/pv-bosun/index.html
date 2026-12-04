@@ -480,6 +480,16 @@ footer {
   width: 92px;
   min-width: 92px
 }
+.muc.khoa {
+  cursor: pointer
+}
+.muc.khoa .cham {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 13.5px;
+  font-weight: 700
+}
 .dk-dy.nhac {
   outline: 2px solid #e05a5a;
   outline-offset: 4px;
@@ -576,8 +586,8 @@ details.muc .dap b {
     <section>
       <h2>3 trong 25 câu</h2>
       <details class="muc"><summary><div class="so">25</div><div><b>The Chief Officer wants a job done fast, but you think it is not safe. What do you do?</b><span>Đại phó muốn làm nhanh một việc, nhưng anh thấy không an toàn. Anh làm gì?</span><span class="cham">Câu hỏi vặn. Chạm để xem câu trả lời mẫu ▾</span></div></summary><div class="dap"><span class="nhan">Câu trả lời mẫu</span><b>I stop and tell him why, with respect. Then I suggest a safer way. In our safety system, anyone can stop a job that is not safe, and the Bosun most of all.</b><span>Tôi dừng lại và nói lý do với Đại phó, lễ phép. Rồi tôi đề xuất một cách an toàn hơn. Trong hệ thống an toàn, ai cũng được dừng việc không an toàn, thủy thủ trưởng lại càng phải làm.</span></div></details>
-      <div class="muc"><div class="so">2</div><div><b>Who do you report to, and what is your job?</b><span>Anh báo cáo cho ai, và việc của anh là gì?</span></div></div>
-      <div class="muc"><div class="so">3</div><div><b>What makes a good Bosun?</b><span>Thế nào là một thủy thủ trưởng giỏi?</span></div></div>
+      <div class="muc khoa" role="button" tabindex="0"><div class="so">2</div><div><b>Who do you report to, and what is your job?</b><span>Anh báo cáo cho ai, và việc của anh là gì?</span><span class="cham">Câu trả lời mẫu gửi vào email. Chạm để nhận ↓</span></div></div>
+      <div class="muc khoa" role="button" tabindex="0"><div class="so">3</div><div><b>What makes a good Bosun?</b><span>Thế nào là một thủy thủ trưởng giỏi?</span><span class="cham">Câu trả lời mẫu gửi vào email. Chạm để nhận ↓</span></div></div>
       <p class="lead" style="margin:16px 0 0;font-size:14.5px">Đủ 25 câu và câu trả lời mẫu nằm trong tài liệu gửi vào email. Tên, số năm, loại tàu, mức lương trong đáp án là mẫu, bạn đổi theo hồ sơ của mình.</p>
     </section>
     <section>
@@ -942,7 +952,11 @@ form_location: /Android/i.test(ua) ? "android" : /iPhone|iPad/i.test(ua) ? "ios"
 });
 if (/Android/i.test(ua)) {
 e.preventDefault();
+var t0 = Date.now();
 location.href = "intent://#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+setTimeout((function() {
+if (Date.now() - t0 < 3e3 && !document.hidden) location.href = web;
+}), 1500);
 } else if (/iPhone|iPad/i.test(ua)) {
 e.preventDefault();
 var t = Date.now();
@@ -1025,6 +1039,30 @@ block: "center"
 }));
 document.body.classList.add("co-nut-dinh");
 capNhat();
+})();</script>
+<script>(function() {
+var TRANG = location.pathname.replace(/\//g, "_").replace(/^_|_$/g, "");
+function di() {
+try {
+if (window.gtag) gtag("event", "cham_cau_khoa", {
+form_location: TRANG
+});
+} catch (e) {}
+var hop = document.querySelectorAll("[data-form]"), dich = hop[hop.length - 1];
+if (dich) dich.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+}
+document.querySelectorAll(".muc.khoa").forEach((function(m) {
+m.addEventListener("click", di);
+m.addEventListener("keydown", (function(e) {
+if (e.key === "Enter" || e.key === " ") {
+e.preventDefault();
+di();
+}
+}));
+}));
 })();</script>
 </body>
 </html>
