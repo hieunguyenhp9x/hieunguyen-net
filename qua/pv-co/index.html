@@ -660,6 +660,22 @@ return localStorage.getItem("hn_sach_v") || "";
 return "";
 }
 }();
+var MC = function() {
+try {
+var m = (new URLSearchParams(location.search).get("mc") || "").replace(/[^A-Za-z0-9]/g, "");
+if (m.length >= 6 && m.length <= 16) {
+localStorage.setItem("hn_mc", JSON.stringify({
+m: m,
+t: Date.now()
+}));
+return m;
+}
+var o = JSON.parse(localStorage.getItem("hn_mc") || "null");
+return o && o.m && Date.now() - o.t < 7 * 864e5 ? o.m : "";
+} catch (e) {
+return "";
+}
+}();
 function nguon() {
 try {
 var q = new URLSearchParams(location.search), u = q.get("utm_source"), m = q.get("utm_medium"), c = q.get("utm_campaign"), ct = q.get("utm_content");
@@ -781,6 +797,7 @@ var m = /^fields\[(\w+)\]$/.exec(k);
 if (k === "email_address") o.email = v; else if (m && m[1] === "first_name") o.ten = v; else if (m) o.f[m[1]] = v;
 }));
 } catch (e) {}
+if (MC) o.f.ma_chat = MC;
 function ban(b, ly) {
 try {
 o.b = b;
@@ -909,7 +926,8 @@ ga("sign_up", {
 method: "kit_form",
 form_location: "qua_pv_co",
 file_name: TRACK,
-video: VIDEO || "khong-video"
+video: VIDEO || "khong-video",
+ma_chat: MC || "khong"
 });
 var hien = false;
 function bao(ok) {
