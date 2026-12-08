@@ -10,7 +10,7 @@
 .w{max-width:980px;margin:0 auto;padding:0 16px}
 .nhap{background:var(--warn);color:#222;text-align:center;font-size:13px;padding:6px 10px;font-weight:600}
 .ph{background:rgba(255,210,90,.15);border:1px dashed var(--warn);color:var(--warn);padding:0 6px;border-radius:4px;font-weight:600}
-header{padding:56px 0 40px;background:linear-gradient(180deg,#0e2236,var(--bg))}
+header{padding:32px 0 36px;background:linear-gradient(180deg,#0e2236,var(--bg))}
 .tag{display:inline-block;color:var(--ac);font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:10px 0 14px}
 h2{font-size:clamp(22px,3.6vw,30px);margin:0 0 14px}
@@ -63,22 +63,11 @@ footer{padding:30px 0 50px;color:var(--mu);font-size:13px;border-top:1px solid v
 <body>
 <!-- v6 08/12 ANH CHỐT: trang chỉ để lấy data + sự đồng ý mua dưới ref @hieuatsea. Viết đơn giản; Viettel gọi tư vấn trực tiếp (uy tín, chuyên nghiệp hơn). Form: tên, SĐT, nhu cầu 2 ô tích. Trừ tiền máy = hoa hồng thiết bị (Mini 500k · Standard 500k · Performance 1,5tr); hoa hồng gói cước mình giữ. -->
 
-<header><div class="w">
+<header id="dang-ky"><div class="w">
   <span class="tag">Starlink Viettel · qua @hieuatsea</span>
-  <h1>Đăng ký Starlink cho tàu,<br>trừ tới 1.500.000đ tiền máy</h1>
-  <p class="lead">Đăng ký qua link này, Viettel sẽ gọi điện tư vấn trực tiếp cho anh em. Mua máy được trừ thẳng vào giá: Mini và Standard trừ 500.000đ, Performance trừ 1.500.000đ.</p>
-  <ul class="ticks">
-    <li>✓ Starlink chính hãng Viettel, gói Global dùng được giữa biển quốc tế</li>
-    <li>✓ Viettel tư vấn máy, gói cước, giá, lắp đặt và bảo hành</li>
-    <li>✓ Đang trên tàu chưa mua được cũng không sao, cứ đăng ký trước để giữ ưu đãi</li>
-  </ul>
-  <a class="btn" href="#dang-ky">Đăng ký giữ ưu đãi</a>
-</div></header>
-
-<section id="dang-ky"><div class="w">
-  <h2>Đăng ký giữ ưu đãi</h2>
-  <p class="mu">Điền 30 giây. Viettel liên hệ theo số điện thoại anh em để lại.</p>
-  <form id="f" novalidate>
+  <h1>Ưu đãi lên tới 1.500.000đ<br>khi mua thiết bị Starlink</h1>
+  <p class="lead">Chính sách độc quyền dành cho thuyền viên, chỉ có khi đăng ký qua @hieuatsea. Để lại thông tin, Viettel sẽ gọi điện tư vấn trực tiếp cho anh em.</p>
+  <form id="f" novalidate style="margin-top:18px">
     <div><label>Họ tên</label><input id="ten" required autocomplete="name"></div>
     <div><label>Số điện thoại liên lạc (có Zalo càng tốt)</label><input id="sdt" required inputmode="tel" autocomplete="tel"></div>
     <div class="opt">
@@ -89,9 +78,19 @@ footer{padding:30px 0 50px;color:var(--mu);font-size:13px;border-top:1px solid v
     <label class="ck"><input type="checkbox" id="dy" required><span>Tôi đồng ý đăng ký mua Starlink theo mã giới thiệu của @hieuatsea, và đồng ý để @hieuatsea chuyển họ tên, số điện thoại và nhu cầu ở trên cho Viettel Thành phố Hồ Chí Minh để liên hệ tư vấn.</span></label>
     <p class="cap">Xem <a href="chinh-sach-rieng-tu.html" style="color:var(--ac)">chính sách quyền riêng tư</a>.</p>
     <p id="loi" style="color:#ff8a7a;margin:0" hidden></p>
-    <button class="btn" id="nut" style="border:0;cursor:pointer">Đăng ký</button>
+    <button class="btn" id="nut" style="border:0;cursor:pointer">Đăng ký nhận ưu đãi</button>
   </form>
   <div id="xong" class="card" hidden><h3>Đã nhận đăng ký</h3><p>Cảm ơn anh em. Thông tin đã được ghi nhận theo mã giới thiệu của @hieuatsea. Viettel Thành phố Hồ Chí Minh sẽ liên hệ theo số điện thoại anh em để lại.</p></div>
+</div></header>
+
+<section><div class="w">
+  <h2>Mức ưu đãi theo thiết bị</h2>
+  <p>Trừ thẳng vào giá mua thiết bị: <b>Starlink Mini trừ 500.000đ</b>, <b>Starlink Standard trừ 500.000đ</b>, <b>Starlink Performance trừ 1.500.000đ</b>.</p>
+  <ul class="ticks">
+    <li>✓ Starlink chính hãng Viettel, gói Global dùng được giữa biển quốc tế</li>
+    <li>✓ Viettel tư vấn máy, gói cước, giá, lắp đặt và bảo hành</li>
+    <li>✓ Đang trên tàu chưa mua được cũng không sao, cứ đăng ký trước để giữ ưu đãi</li>
+  </ul>
 </div></section>
 
 <footer><div class="w">
@@ -121,7 +120,7 @@ footer{padding:30px 0 50px;color:var(--mu);font-size:13px;border-top:1px solid v
         var m={sdt:'Số điện thoại chưa đúng, anh em kiểm tra lại giúp mình.',nhieu:'Gửi nhiều lần quá, anh em đợi một lát rồi thử lại.'};
         bao(m[j&&j.loi]||'Chưa gửi được, anh em thử lại hoặc nhắn page @hieuatsea giúp mình.'); throw 0;
       })
-      .catch(function(x){ if(x!==0) bao('Chưa gửi được, anh em thử lại hoặc nhắn page @hieuatsea giúp mình.'); nut.disabled=false; nut.textContent='Đăng ký'; ga('starlink_loi'); });
+      .catch(function(x){ if(x!==0) bao('Chưa gửi được, anh em thử lại hoặc nhắn page @hieuatsea giúp mình.'); nut.disabled=false; nut.textContent='Đăng ký nhận ưu đãi'; ga('starlink_loi'); });
   });
 })();
 </script>
