@@ -70,6 +70,7 @@ footer{padding:30px 0 50px;color:var(--mu);font-size:13px;border-top:1px solid v
   <form id="f" novalidate style="margin-top:18px">
     <div><label>Họ tên</label><input id="ten" required autocomplete="name"></div>
     <div><label>Số điện thoại liên lạc (có Zalo càng tốt)</label><input id="sdt" required inputmode="tel" autocomplete="tel"></div>
+    <div><label>Email (không bắt buộc)</label><input id="email" type="email" inputmode="email" autocomplete="email"></div>
     <div class="opt">
       <label><input type="radio" name="nhu_cau" value="tu-van-ngay" required><span><b>Tư vấn ngay</b><br><span class="mu">Mình đang cần, Viettel gọi tư vấn cho mình luôn</span></span></label>
       <label><input type="radio" name="nhu_cau" value="dang-tren-tau"><span><b>Đang trên tàu, tư vấn sau</b><br><span class="mu">Cứ đăng ký trước để giữ ưu đãi, về bờ hoặc có sóng thì tư vấn</span></span></label>
@@ -109,15 +110,16 @@ footer{padding:30px 0 50px;color:var(--mu);font-size:13px;border-top:1px solid v
     var nc=(f.querySelector('input[name=nhu_cau]:checked')||{}).value, dy=document.getElementById('dy');
     if(!ten) return bao('Anh em điền họ tên giúp mình.');
     if(sdt.replace(/\D/g,'').length<9) return bao('Số điện thoại chưa đúng, anh em kiểm tra lại giúp mình.');
+    var em=document.getElementById('email').value.trim(); if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return bao('Email chưa đúng, anh em kiểm tra lại hoặc để trống cũng được.');
     if(!nc) return bao('Anh em chọn 1 trong 2 nhu cầu: tư vấn ngay hoặc đang trên tàu.');
     if(!dy.checked) return bao('Anh em tích ô đồng ý để mình ghi nhận đăng ký theo mã giới thiệu.');
     nut.disabled=true; nut.textContent='Đang gửi...';
-    var body={ten:ten,sdt:sdt,nhu_cau:nc,dong_y:true,cau_dong_y:dy.parentNode.textContent.trim(),nguon:nguon,trang:location.pathname,hp:document.getElementById('hp').value};
+    var body={ten:ten,sdt:sdt,email:em,nhu_cau:nc,dong_y:true,cau_dong_y:dy.parentNode.textContent.trim(),nguon:nguon,trang:location.pathname,hp:document.getElementById('hp').value};
     fetch('https://app.hieunguyen.net/api/tl/starlink',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)})
       .then(function(r){return r.json();})
       .then(function(j){
         if(j&&j.ok){ f.hidden=true; document.getElementById('xong').hidden=false; ga('sign_up',{method:'starlink',nhu_cau:nc}); return; }
-        var m={sdt:'Số điện thoại chưa đúng, anh em kiểm tra lại giúp mình.',nhieu:'Gửi nhiều lần quá, anh em đợi một lát rồi thử lại.'};
+        var m={email:'Email chưa đúng, anh em kiểm tra lại hoặc để trống cũng được.',sdt:'Số điện thoại chưa đúng, anh em kiểm tra lại giúp mình.',nhieu:'Gửi nhiều lần quá, anh em đợi một lát rồi thử lại.'};
         bao(m[j&&j.loi]||'Chưa gửi được, anh em thử lại hoặc nhắn page @hieuatsea giúp mình.'); throw 0;
       })
       .catch(function(x){ if(x!==0) bao('Chưa gửi được, anh em thử lại hoặc nhắn page @hieuatsea giúp mình.'); nut.disabled=false; nut.textContent='Đăng ký nhận ưu đãi'; ga('starlink_loi'); });
