@@ -12,6 +12,34 @@
 <meta property="og:title" content="Các câu hỏi thường gặp khi phỏng vấn thủy thủ trưởng (Bosun), kèm câu trả lời mẫu · SpeakAtSea">
 <meta property="og:description" content="Các câu hỏi thường gặp khi phỏng vấn thủy thủ trưởng (Bosun) kèm câu trả lời mẫu, song ngữ Anh – Việt.">
 <meta property="og:url" content="https://hieunguyen.net/qua/pv-bosun/">
+<script>(function() {
+var v = null, t = null;
+try {
+t = new URLSearchParams(location.search).get("ab");
+} catch (e) {}
+if (t === "A" || t === "B") {
+v = t;
+window.AB_CHU_THU = 1;
+} else {
+try {
+v = localStorage.getItem("hn_ab_chu");
+} catch (e) {}
+if (v !== "A" && v !== "B") {
+v = Math.random() < .5 ? "B" : "A";
+try {
+localStorage.setItem("hn_ab_chu", v);
+} catch (e) {}
+}
+}
+window.AB_CHU = v;
+document.documentElement.setAttribute("data-abchu", v);
+if (v === "B") document.title = "25 câu hay bị hỏi khi phỏng vấn thủy thủ trưởng (Bosun), có sẵn câu trả lời mẫu · SpeakAtSea";
+})();</script><style>html:not([data-abchu="B"]) .chu-B {
+  display: none!important
+}
+html[data-abchu="B"] .chu-A {
+  display: none!important
+}</style>
 
 <script>(function() {
 try {
@@ -573,7 +601,7 @@ details.muc .dap b {
   <div id="cong">
   <section>
       <div class="kicker">Quà tặng · SpeakAtSea · bên boong</div>
-      <h1>Các câu hỏi thường gặp khi phỏng vấn thủy thủ trưởng (Bosun), kèm câu trả lời mẫu</h1>
+      <h1><span class="chu-A">Các câu hỏi thường gặp khi phỏng vấn thủy thủ trưởng (Bosun), kèm câu trả lời mẫu</span><span class="chu-B">25 câu hay bị hỏi khi phỏng vấn thủy thủ trưởng (Bosun), có sẵn câu trả lời mẫu</span></h1>
       <p class="lead">Câu trả lời mẫu viết theo đúng chức danh thủy thủ trưởng, tiếng Anh kèm tiếng Việt, để bạn học thuộc rồi nói thành tiếng. Không mất tiền.</p>
       <div class="form" data-form></div>
       <ul class="tick">
@@ -990,7 +1018,7 @@ window.open(web, "_blank", "noopener") || (location.href = web);
 }));
 })();</script>
 
-<button type="button" class="nut-dinh an">NHẬN TÀI LIỆU</button>
+<button type="button" class="nut-dinh an"><span class="chu-A">NHẬN TÀI LIỆU</span><span class="chu-B">NHẬN ĐỦ 25 CÂU</span></button>
 
 <script>(function() {
 function ga(ev, o) {
@@ -1081,6 +1109,26 @@ di();
 }
 }));
 }));
+})();</script>
+<script>(function() {
+if (window.AB_CHU_THU || !window.gtag) return;
+var T = location.pathname.replace(/\//g, "_").replace(/^_|_$/g, "") + "|" + (window.AB_CHU || "A"), g0 = window.gtag;
+try {
+g0("event", "ab_xem", {
+form_location: T
+});
+} catch (e) {}
+try {
+if (window.clarity) clarity("set", "chu", window.AB_CHU || "A");
+} catch (e) {}
+window.gtag = function() {
+g0.apply(this, arguments);
+try {
+if (arguments[0] === "event" && arguments[1] === "sign_up") g0("event", "ab_email", {
+form_location: T
+});
+} catch (e) {}
+};
 })();</script>
 </body>
 </html>
