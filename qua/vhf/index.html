@@ -896,6 +896,19 @@ return "unknown";
 }
 }
 nguon();
+function bai() {
+try {
+var b = new URLSearchParams(location.search).get("utm_content");
+if (b && /^[A-Za-z0-9_-]{1,40}$/.test(b)) {
+localStorage.setItem("hn_bai", b);
+return b;
+}
+return localStorage.getItem("hn_bai") || "";
+} catch (e) {
+return "";
+}
+}
+bai();
 function mo(viTri) {
 try {
 localStorage.setItem("hn_qua_vhf", "1");
@@ -952,6 +965,8 @@ fd.forEach((function(v, k) {
 var m = /^fields\[(\w+)\]$/.exec(k);
 if (k === "email_address") o.email = v; else if (m && m[1] === "first_name") o.ten = v; else if (m) o.f[m[1]] = v;
 }));
+var bb = bai();
+if (bb) o.f.bai = bb;
 } catch (e) {}
 function ban(b, ly) {
 try {
