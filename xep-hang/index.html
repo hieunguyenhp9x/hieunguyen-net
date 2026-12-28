@@ -382,6 +382,27 @@ dialog button.k {
   background: var(--navy);
   color: #fff
 }
+#hs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 8px 14px;
+  background: #e4eef7;
+  border-bottom: 1px solid var(--ln)
+}
+#hs button {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-weight: 600
+}
+#moiXP {
+  overflow-wrap: anywhere
+}
 .hp {
   position: absolute;
   left: -9999px
@@ -470,6 +491,9 @@ dialog .dy input {
   }
 }
 @media print {
+  #hs {
+    display: none
+  }
   #mini,
   .tabs,
   header button,
@@ -480,6 +504,7 @@ dialog .dy input {
 <header><b>HIEU AT SEA</b><span>Tập xếp hàng, tàu Capesize 9 hầm</span><span class="sp"></span>
 <button id="smp">Mở mẫu</button><button id="clr">Xoá hàng và ballast</button><button id="opn">Mở file</button><button id="sav" class="k">Lưu</button><input type="file" id="fil" accept=".json" hidden></header>
 <div id="warn">Công cụ dùng để tập, không thay loadicator và booklet của tàu.</div>
+<div id="hs"><span><b>Hồ sơ tàu Capesize để tập</b>: 37 trang PDF, 3.9 MB, có bảng thủy tĩnh, bảng hầm và form bảng xếp hàng sơ bộ (Pre-SP) để trống.</span><button type="button" id="hsB">Nhận hồ sơ tàu (3.9 MB)</button></div>
 <div id="set"><span class="seg" role="group" aria-label="Chế độ"><button data-m="sea">At sea</button><button data-m="port">In port</button></span>
 <label>Tỷ trọng nước <input type="number" id="rho" step="0.001" min="0.99" max="1.04"></label><label>S.F. hàng (m³/t) <input type="number" id="sf" step="0.01" min="0.2" max="3"></label><span id="tot"></span></div>
 <div id="mini"></div>
@@ -488,7 +513,7 @@ dialog .dy input {
 <section class="pn" id="rs"><h2>Kết quả</h2><div id="dr"></div><table id="res"></table><ul id="chk"></ul></section>
 <section class="pn" id="low"><div class="tabs" id="t2"></div><div id="g"></div></section></main>
 <dialog id="dlg"><form method="dialog"><h3>Lưu bài xếp hàng</h3><p>File lưu về máy của bạn, lần sau bấm "Mở file" để làm tiếp.</p><label for="nm">Tên bài</label><input type="text" id="nm"><div class="bt"><button class="k" value="ok">Lưu file</button><button value="no" formnovalidate>Đóng</button></div></form></dialog>
-<dialog id="moi" aria-labelledby="moiT"><form id="moiF" novalidate><h3 id="moiT">Nhận thêm bài tập qua email</h3><p>Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.</p><label for="moiE">Email</label><input type="email" id="moiE" name="email" autocomplete="email" placeholder="ban@gmail.com"><div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div><label class="dy"><input type="checkbox" name="dongY"><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label><p id="moiL" class="no" role="alert" hidden></p><div class="bt"><button class="k" type="submit">Nhận qua email</button><button type="button" id="moiD">Để sau</button></div></form><div id="moiX" hidden><h3>Mình đã nhận được email</h3><p>Khi có bài mới, mình gửi vào email này cho anh em. Giờ anh em tập tiếp nhé.</p><div class="bt"><button class="k" type="button" id="moiK">Tập tiếp</button></div></div></dialog>
+<dialog id="moi" aria-labelledby="moiT"><form id="moiF" novalidate><h3 id="moiT">Nhận thêm bài tập qua email</h3><p id="moiP">Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.</p><label for="moiE">Email</label><input type="email" id="moiE" name="email" autocomplete="email" placeholder="ban@gmail.com"><div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div><label class="dy"><input type="checkbox" name="dongY"><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label><p id="moiL" class="no" role="alert" hidden></p><div class="bt"><button class="k" type="submit">Nhận qua email</button><button type="button" id="moiD">Để sau</button></div></form><div id="moiX" hidden><h3 id="moiXT">Mình đã nhận được email</h3><p id="moiXP">Khi có bài mới, mình gửi vào email này cho anh em. Giờ anh em tập tiếp nhé.</p><div class="bt"><button class="k" type="button" id="moiK">Tập tiếp</button></div></div></dialog>
 <script>(function(root) {
 const G = 9.80665, L = 296, MID = 148, KEEL = .036;
 const RHO = {
@@ -2173,6 +2198,11 @@ if (LOCAL) {
 var tg = +new URLSearchParams(location.search).get("giay");
 if (tg > 0) CHO = tg;
 }
+var ML = "https://assets.mailerlite.com/jsonp/2789502/forms/207656776302069678/subscribe", HS = "Quà tặng: Capesize Ship Booklet - Voyage Pre-Stowage";
+var CHU = {
+bai: [ "Nhận thêm bài tập qua email", "Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.", "Nhận qua email" ],
+hs: [ "Nhận hồ sơ tàu Capesize", "Anh em để lại email, mình gửi link hồ sơ tàu qua thư. File PDF 37 trang, 3.9 MB, gồm hướng dẫn chuyến mẫu, form Pre-SP để trống, 2 bảng điền mẫu, bảng thủy tĩnh và bảng hầm.", "Gửi hồ sơ vào email" ]
+}, kieu = "bai";
 var d = document.getElementById("moi"), f = document.getElementById("moiF"), x = document.getElementById("moiX"), loi = document.getElementById("moiL"), em = f.email, dy = f.dongY, bt = f.querySelector(".k");
 function ga(ev, o) {
 try {
@@ -2215,16 +2245,10 @@ if (document.hidden) return;
 giay++;
 if (giay < CHO || Date.now() - go < 3e3 || document.querySelector("dialog[open]")) return;
 clearInterval(dem);
-d.showModal();
-ga("gate_open", {
-file_name: TRACK
-});
+if (lay("xh_email") !== "1") mo("bai");
 }), 1e3);
 d.addEventListener("close", (function() {
-if (lay("xh_email") !== "1") {
-ghi("xh_dong", Date.now());
-ga("popup_dong");
-}
+if (kieu === "bai" && lay("xh_email") !== "1") ga("popup_dong");
 }));
 document.getElementById("moiD").onclick = function() {
 d.close();
@@ -2248,7 +2272,7 @@ trang: location.pathname,
 email: e,
 ten: "bạn",
 f: {
-file_dau_tien: TRACK,
+file_dau_tien: kieu === "hs" ? HS : TRACK,
 ngon_ngu: "vi",
 nguon: NG,
 trang: location.pathname
@@ -2272,6 +2296,51 @@ headers: {
 } catch (e) {}
 };
 }
+function g$(i) {
+return document.getElementById(i);
+}
+function mo(k) {
+kieu = k;
+if (k === "bai") ghi("xh_dong", Date.now());
+g$("moiT").textContent = CHU[k][0];
+g$("moiP").textContent = CHU[k][1];
+bt.textContent = CHU[k][2];
+bao("");
+f.hidden = false;
+x.hidden = true;
+d.showModal();
+ga("gate_open", {
+file_name: k === "hs" ? HS : TRACK,
+form_location: k === "hs" ? VT + "_ho_so" : VT
+});
+}
+g$("hsB").onclick = function() {
+mo("hs");
+};
+function guiML(e) {
+if (LOCAL) return Promise.resolve(true);
+var fd = new FormData;
+fd.append("fields[email]", e);
+fd.append("fields[name]", "bạn");
+fd.append("fields[qua_v]", "xep-hang");
+fd.append("ml-submit", "1");
+fd.append("anticsrf", "true");
+return fetch(ML, {
+method: "POST",
+body: fd,
+keepalive: true
+}).then((function(r) {
+return r.json();
+})).then((function(j) {
+if (j && j.success) return true;
+throw 0;
+})).catch((function() {
+ga("ml_loi", {
+form_location: "loi:" + VT
+});
+return false;
+}));
+}
 function gui(e) {
 if (LOCAL) return Promise.resolve(true);
 var b = duPhong(e);
@@ -2279,7 +2348,7 @@ b("dau");
 var fd = new FormData;
 fd.append("email_address", e);
 fd.append("fields[first_name]", "bạn");
-fd.append("fields[file_dau_tien]", TRACK);
+fd.append("fields[file_dau_tien]", kieu === "hs" ? HS : TRACK);
 fd.append("fields[ngon_ngu]", "vi");
 fd.append("fields[nguon]", NG);
 fd.append("fields[trang]", location.pathname);
@@ -2336,13 +2405,14 @@ return;
 bao("");
 bt.disabled = true;
 bt.textContent = "Đang gửi…";
-Promise.race([ gui(e), new Promise((function(r) {
+var hs = kieu === "hs", viec = hs ? (gui(e), guiML(e)) : gui(e);
+Promise.race([ viec, new Promise((function(r) {
 setTimeout((function() {
 r("cham");
 }), 8e3);
 })) ]).then((function(ok) {
 bt.disabled = false;
-bt.textContent = "Nhận qua email";
+bt.textContent = CHU[kieu][2];
 if (ok !== true) {
 bao("Mạng đang chậm nên chưa gửi được, anh em bấm lại giúp mình nhé.");
 return;
@@ -2350,8 +2420,11 @@ return;
 ghi("xh_email", "1");
 ga("sign_up", {
 method: "kit_form",
-file_name: TRACK
+file_name: hs ? HS : TRACK,
+form_location: hs ? VT + "_ho_so" : VT
 });
+g$("moiXT").textContent = hs ? "Link hồ sơ tàu đã gửi vào email" : "Mình đã nhận được email";
+g$("moiXP").textContent = hs ? "Đã gửi tới " + e + ". Anh em mở thư từ Hiếu (hieu@hieunguyen.net), bấm vào link trong thư là đọc được. Vài phút chưa thấy thư thì anh em xem cả mục Quảng cáo và Spam." : "Khi có bài mới, mình gửi vào email này cho anh em. Giờ anh em tập tiếp nhé.";
 f.hidden = true;
 x.hidden = false;
 }));
