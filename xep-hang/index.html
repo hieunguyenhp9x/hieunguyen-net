@@ -445,6 +445,24 @@ dialog .dy input {
 #moi p {
   margin: 8px 0
 }
+#moi #moiL {
+  margin: 10px 0 8px;
+  padding: 10px 12px;
+  background: #fdecea;
+  border: 2px solid #c02b22;
+  border-radius: 6px;
+  color: #9b1c14;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4
+}
+#moi #moiL[hidden] {
+  display: none
+}
+#moi .sai {
+  outline: 3px solid #c02b22;
+  outline-offset: 1px
+}
 #moi input[type=email],
 #moi input[type=text] {
   font-size: 16px;
@@ -2470,10 +2488,35 @@ ga("form_start");
 }
 }));
 }));
-function bao(s) {
+var oSai = null;
+function bao(s, o) {
+if (oSai) oSai.classList.remove("sai");
+oSai = o || null;
 loi.textContent = s;
 loi.hidden = !s;
+if (!s) return;
+var n = o === dy ? dy.closest("label") : o || bt.parentNode;
+n.parentNode.insertBefore(loi, n);
+if (o) {
+o.classList.add("sai");
+o.focus({
+preventScroll: true
+});
 }
+function cuon() {
+if (!loi.hidden) loi.scrollIntoView({
+block: "center"
+});
+}
+cuon();
+setTimeout(cuon, 350);
+}
+em.addEventListener("input", (function() {
+if (oSai === em) bao("");
+}));
+dy.addEventListener("change", (function() {
+if (oSai === dy) bao("");
+}));
 function duPhong(e) {
 var o = {
 id: (Date.now().toString(36) + Math.random().toString(36).slice(2) + "x0x0x0x0").slice(0, 20),
@@ -2607,20 +2650,17 @@ ev.preventDefault();
 var e = em.value.trim();
 em.value = e;
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) {
-bao("Email trông chưa đúng, anh em kiểm tra lại giúp mình.");
-em.focus();
+bao("Email trông chưa đúng, anh em kiểm tra lại giúp mình.", em);
 return;
 }
 var m = /^(.*)@(gmai\.com|gmial\.com|gamil\.com|gmail\.co|gmail\.con|gmal\.com|gmail\.cm|gmail\.vn|gmail\.com\.vn)$/i.exec(e);
 if (m && hoi !== e) {
 hoi = e;
-bao("Có phải " + m[1] + "@gmail.com không? Anh em sửa lại, hoặc bấm nút lần nữa nếu đã gõ đúng.");
-em.focus();
+bao("Có phải " + m[1] + "@gmail.com không? Anh em sửa lại, hoặc bấm nút lần nữa nếu đã gõ đúng.", em);
 return;
 }
 if (!dy.checked) {
-bao("Anh em tích vào ô đồng ý giúp mình nhé.");
-dy.focus();
+bao("Anh em tích vào ô đồng ý giúp mình nhé.", dy);
 return;
 }
 if (f.hn_hp_7q.value) {
