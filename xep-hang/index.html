@@ -383,101 +383,44 @@ dialog button.k {
   color: #fff
 }
 #hs {
-  position: relative;
+  display: flex;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
   background: #0b4f7d;
   color: #fff;
-  padding: 14px
+  position: sticky;
+  top: 0;
+  z-index: 6
 }
-#hsIn {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
-  gap: 6px 28px;
-  align-items: center
+#hs span {
+  font-size: 15px;
+  line-height: 1.4
 }
-#hs h2 {
-  font-size: 21px;
-  line-height: 1.25;
-  margin: 0 0 6px;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: #fff
-}
-#hs ul {
-  margin: 0;
-  padding-left: 19px;
-  line-height: 1.45
-}
-#hs .o {
-  display: grid;
-  grid-template-columns: minmax(0,2fr) minmax(0,3fr);
-  gap: 8px
-}
-#hs .o label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 3px
-}
-#hs .o input {
-  width: 100%;
-  font-size: 16px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 5px;
-  background: #fff;
-  color: #12202e
-}
-#hs .dy {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  font-size: 12.5px;
-  line-height: 1.35;
-  margin: 8px 0
-}
-#hs .dy input {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  margin: 0
-}
-#hs a {
-  color: #ffe08a
-}
-#hs button {
-  width: 100%;
-  min-height: 50px;
-  border: 0;
-  border-radius: 6px;
+#hs button,
+#hs2 button {
   background: #ffc61a;
   color: #12202e;
-  font-size: 17px;
+  border: 0;
+  border-radius: 7px;
   font-weight: 700;
-  padding: 8px 14px;
   cursor: pointer
 }
-#hs button:disabled {
-  opacity: .7
+#hs button {
+  padding: 10px 30px;
+  min-height: 52px;
+  font-size: 19px;
+  flex: none;
+  box-shadow: 0 3px 0 #b98500
 }
-#hs :focus-visible {
-  outline: 3px solid #ffe08a;
+#hs button:focus-visible,
+#hs2 button:focus-visible {
+  outline: 3px solid #fff;
   outline-offset: 2px
 }
-#hsL {
-  margin: 0 0 8px;
-  padding: 7px 10px;
-  border-radius: 5px;
-  background: #fff;
-  color: #a3160c;
-  font-weight: 600
-}
-#hsX p {
-  margin: 0;
-  overflow-wrap: anywhere;
-  line-height: 1.5
+#hs2 {
+  display: none
 }
 #moiXP {
   overflow-wrap: anywhere
@@ -519,23 +462,40 @@ dialog .dy input {
   color: var(--mu);
   font-size: 12.5px
 }
-@media(max-width:760px) {
-  #hs {
-    padding: 10px 12px
-  }
-  #hsIn {
-    grid-template-columns: minmax(0,1fr)
-  }
-  #hs h2 {
-    font-size: 18px;
-    margin-bottom: 3px
-  }
-  #hs ul {
-    font-size: 14px;
-    line-height: 1.35
-  }
-}
 @media(max-width:900px) {
+  #hs {
+    position: static;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 12px
+  }
+  #hs span {
+    font-size: 14px;
+    text-align: center
+  }
+  #hs button {
+    min-height: 58px;
+    font-size: 20px;
+    padding: 8px
+  }
+  #hs2.hien {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    background: #0b4f7d;
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom))
+  }
+  #hs2 button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 17px
+  }
+  body {
+    padding-bottom: 60px
+  }
   main {
     grid-template-columns: minmax(0,1fr);
     grid-template-rows: none;
@@ -587,7 +547,8 @@ dialog .dy input {
   }
 }
 @media print {
-  #hs {
+  #hs,
+  #hs2 {
     display: none
   }
   #mini,
@@ -600,9 +561,7 @@ dialog .dy input {
 <header><b>HIEU AT SEA</b><span>Tập xếp hàng, tàu Capesize 9 hầm</span><span class="sp"></span>
 <button id="smp">Mở mẫu</button><button id="clr">Xoá hàng và ballast</button><button id="opn">Mở file</button><button id="sav" class="k">Lưu</button><input type="file" id="fil" accept=".json" hidden></header>
 <div id="warn">Công cụ dùng để tập, không thay loadicator và booklet của tàu.</div>
-<section id="hs" aria-labelledby="hsT"><div id="hsIn"><div><h2 id="hsT">Nhận bộ hồ sơ tàu Capesize 209K DWT</h2><ul><li>Hồ sơ tàu mẫu, 37 trang PDF (4 MB), để anh em tự tra bảng và chia hàng vào 9 hầm</li><li>3 video hướng dẫn từng bước, bí chỗ nào thì mở ra xem lại chỗ đó<span id="hsV" hidden> (video 3 mở từ 12:00 ngày 30/12)</span></li><li>3 file Excel (pre-stowage plan, loading sequence, discharging sequence): form trống để tự làm, ví dụ đã điền để so</li></ul></div>
-<form id="hsF" novalidate><div class="o"><div><label for="hsN">Tên</label><input type="text" id="hsN" name="ten" autocomplete="given-name" maxlength="40" placeholder="Nguyễn Văn A"></div><div><label for="hsE">Email</label><input type="email" id="hsE" name="email" autocomplete="email" placeholder="ban@gmail.com"></div></div><div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div><label class="dy"><input type="checkbox" name="dongY"><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label><p id="hsL" role="alert" hidden></p><button class="k" type="submit">Gửi hồ sơ vào email</button></form>
-<div id="hsX" role="status" tabindex="-1" hidden><h2 id="hsXT"></h2><p id="hsXP"></p></div></div></section>
+<div id="hs"><span><b>Tự tập lập kế hoạch xếp dỡ tàu Capesize 209K DWT:</b> 37 trang PDF, 3 video hướng dẫn, 3 file Excel mẫu</span><button type="button" id="hsB">Nhận hồ sơ tàu (4 MB)</button></div><div id="hs2"><button type="button" id="hsB2">Nhận hồ sơ tàu (4 MB)</button></div>
 <div id="set"><span class="seg" role="group" aria-label="Chế độ"><button data-m="sea">At sea</button><button data-m="port">In port</button></span>
 <label>Tỷ trọng nước <input type="number" id="rho" step="0.001" min="0.99" max="1.04"></label><label>S.F. hàng (m³/t) <input type="number" id="sf" step="0.01" min="0.2" max="3"></label><span id="tot"></span></div>
 <div id="mini"></div>
@@ -2442,7 +2401,14 @@ var tg = +new URLSearchParams(location.search).get("giay");
 if (tg > 0) CHO = tg;
 }
 var ML = "https://assets.mailerlite.com/jsonp/2789502/forms/207656776302069678/subscribe", HS = "Quà tặng: Capesize Ship Booklet - Voyage Pre-Stowage";
-var d = document.getElementById("moi");
+function V3(c) {
+return Date.now() < Date.UTC(2026, 11, 30, 5) ? c : "";
+}
+var CHU = {
+bai: [ "Nhận thêm bài tập qua email", "Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.", "Nhận qua email" ],
+hs: [ "Nhận hồ sơ tàu Capesize", "Anh em để lại email, mình gửi link hồ sơ tàu qua thư để anh em tự tập lập kế hoạch xếp dỡ một chuyến Capesize. Bộ hồ sơ có 37 trang PDF (4 MB), 3 video hướng dẫn" + V3(" (video 3 mở từ 12:00 ngày 30/12)") + " và 3 file Excel mẫu: pre-stowage plan, loading sequence, discharging sequence.", "Gửi hồ sơ vào email" ]
+}, kieu = "bai";
+var d = document.getElementById("moi"), f = document.getElementById("moiF"), x = document.getElementById("moiX"), loi = document.getElementById("moiL"), em = f.email, tn = f.ten, dy = f.dongY, bt = f.querySelector(".k");
 function ga(ev, o) {
 try {
 if (window.gtag) gtag("event", ev, Object.assign({
@@ -2484,10 +2450,10 @@ if (document.hidden) return;
 giay++;
 if (giay < CHO || Date.now() - go < 3e3 || document.querySelector("dialog[open]")) return;
 clearInterval(dem);
-if (lay("xh_email") !== "1") mo();
+if (lay("xh_email") !== "1") mo("bai");
 }), 1e3);
 d.addEventListener("close", (function() {
-if (lay("xh_email") !== "1") ga("popup_dong");
+if (kieu === "bai" && lay("xh_email") !== "1") ga("popup_dong");
 }));
 document.getElementById("moiD").onclick = function() {
 d.close();
@@ -2495,14 +2461,27 @@ d.close();
 document.getElementById("moiK").onclick = function() {
 d.close();
 };
-function duPhong(e, T) {
+var bd = 0;
+[ tn, em ].forEach((function(i) {
+i.addEventListener("focus", (function() {
+if (!bd) {
+bd = 1;
+ga("form_start");
+}
+}));
+}));
+function bao(s) {
+loi.textContent = s;
+loi.hidden = !s;
+}
+function duPhong(e) {
 var o = {
 id: (Date.now().toString(36) + Math.random().toString(36).slice(2) + "x0x0x0x0").slice(0, 20),
 trang: location.pathname,
 email: e,
-ten: T.ten,
+ten: ten(),
 f: {
-file_dau_tien: T.file,
+file_dau_tien: kieu === "hs" ? HS : TRACK,
 ngon_ngu: "vi",
 nguon: NG,
 trang: location.pathname
@@ -2526,21 +2505,48 @@ headers: {
 } catch (e) {}
 };
 }
+function ten() {
+return tn.value.replace(/\s+/g, " ").trim() || "bạn";
+}
 function g$(i) {
 return document.getElementById(i);
 }
-function mo() {
-ghi("xh_dong", Date.now());
+function mo(k) {
+kieu = k;
+if (k === "bai") ghi("xh_dong", Date.now());
+g$("moiT").textContent = CHU[k][0];
+g$("moiP").textContent = CHU[k][1];
+bt.textContent = CHU[k][2];
+bao("");
+f.hidden = false;
+x.hidden = true;
 d.showModal();
 ga("gate_open", {
-file_name: TRACK
+file_name: k === "hs" ? HS : TRACK,
+form_location: k === "hs" ? VT + "_ho_so" : VT
 });
 }
-function guiML(e, T) {
+g$("hsB").onclick = g$("hsB2").onclick = function() {
+mo("hs");
+};
+var h2 = g$("hs2"), khuat = 0;
+function dinh() {
+var a = document.activeElement;
+h2.classList.toggle("hien", !!khuat && !(a && /^(INPUT|SELECT)$/.test(a.tagName)));
+}
+if ("IntersectionObserver" in window) new IntersectionObserver((function(a) {
+khuat = !a[a.length - 1].isIntersecting;
+dinh();
+})).observe(g$("hsB"));
+addEventListener("focusin", dinh);
+addEventListener("focusout", (function() {
+setTimeout(dinh, 0);
+}));
+function guiML(e) {
 if (LOCAL) return Promise.resolve(true);
 var fd = new FormData;
 fd.append("fields[email]", e);
-fd.append("fields[name]", T.ten);
+fd.append("fields[name]", ten());
 fd.append("fields[qua_v]", "xep-hang");
 fd.append("ml-submit", "1");
 fd.append("anticsrf", "true");
@@ -2560,14 +2566,14 @@ form_location: "loi:" + VT
 return false;
 }));
 }
-function gui(e, T) {
+function gui(e) {
 if (LOCAL) return Promise.resolve(true);
-var b = duPhong(e, T);
+var b = duPhong(e);
 b("dau");
 var fd = new FormData;
 fd.append("email_address", e);
-fd.append("fields[first_name]", T.ten);
-fd.append("fields[file_dau_tien]", T.file);
+fd.append("fields[first_name]", ten());
+fd.append("fields[file_dau_tien]", kieu === "hs" ? HS : TRACK);
 fd.append("fields[ngon_ngu]", "vi");
 fd.append("fields[nguon]", NG);
 fd.append("fields[trang]", location.pathname);
@@ -2595,43 +2601,7 @@ b("loi", VT);
 return false;
 }));
 }
-function V3() {
-return Date.now() < Date.UTC(2026, 11, 30, 5);
-}
-function gan(p) {
-var hs = p === "hs", f = g$(p + "F"), x = g$(p + "X"), loi = g$(p + "L"), em = f.email, tn = f.ten, dy = f.dongY, bt = f.querySelector(".k"), nhan = bt.textContent, hoi = "", bd = 0, O = {
-file_name: hs ? HS : TRACK,
-form_location: hs ? VT + "_ho_so" : VT
-};
-function bao(s) {
-loi.textContent = s;
-loi.hidden = !s;
-}
-[ tn, em ].forEach((function(i) {
-i.addEventListener("focus", (function() {
-if (!bd) {
-bd = 1;
-ga("form_start", {
-form_location: O.form_location
-});
-}
-}));
-}));
-if (hs) {
-if ("IntersectionObserver" in window) {
-var io = new IntersectionObserver((function(a) {
-if (a.some((function(v) {
-return v.isIntersecting;
-}))) {
-io.disconnect();
-ga("gate_open", O);
-}
-}), {
-threshold: .6
-});
-io.observe(em);
-} else ga("gate_open", O);
-}
+var hoi = "";
 f.addEventListener("submit", (function(ev) {
 ev.preventDefault();
 var e = em.value.trim();
@@ -2654,23 +2624,20 @@ dy.focus();
 return;
 }
 if (f.hn_hp_7q.value) {
-if (!hs) d.close();
+d.close();
 return;
 }
 bao("");
 bt.disabled = true;
 bt.textContent = "Đang gửi…";
-var T = {
-ten: tn.value.replace(/\s+/g, " ").trim() || "bạn",
-file: O.file_name
-}, viec = hs ? (gui(e, T), guiML(e, T)) : gui(e, T);
+var hs = kieu === "hs", viec = hs ? (gui(e), guiML(e)) : gui(e);
 Promise.race([ viec, new Promise((function(r) {
 setTimeout((function() {
 r("cham");
 }), 8e3);
 })) ]).then((function(ok) {
 bt.disabled = false;
-bt.textContent = nhan;
+bt.textContent = CHU[kieu][2];
 if (ok !== true) {
 bao("Mạng đang chậm nên chưa gửi được, anh em bấm lại giúp mình nhé.");
 return;
@@ -2678,22 +2645,13 @@ return;
 ghi("xh_email", "1");
 ga("sign_up", {
 method: "kit_form",
-file_name: O.file_name,
-form_location: O.form_location
+file_name: hs ? HS : TRACK,
+form_location: hs ? VT + "_ho_so" : VT
 });
-if (hs) {
-g$("hsXT").textContent = "Link hồ sơ tàu đã gửi vào email";
-g$("hsXP").textContent = "Đã gửi tới " + e + ". Anh em mở thư từ Hiếu (hieu@hieunguyen.net), bấm vào link trong thư là đọc được. Link 3 video và 3 file Excel nằm ở trang 1 của hồ sơ" + (V3() ? ", video 3 mở từ 12:00 ngày 30/12" : "") + ". Vài phút chưa thấy thư thì anh em xem cả mục Quảng cáo và Spam.";
-}
+g$("moiXT").textContent = hs ? "Link hồ sơ tàu đã gửi vào email" : "Mình đã nhận được email";
+g$("moiXP").textContent = hs ? "Đã gửi tới " + e + ". Anh em mở thư từ Hiếu (hieu@hieunguyen.net), bấm vào link trong thư là đọc được. Link 3 video và 3 file Excel nằm ở trang 1 của hồ sơ" + V3(", video 3 mở từ 12:00 ngày 30/12") + ". Vài phút chưa thấy thư thì anh em xem cả mục Quảng cáo và Spam." : "Khi có bài mới, mình gửi vào email này cho anh em. Giờ anh em tập tiếp nhé.";
 f.hidden = true;
 x.hidden = false;
-if (hs) x.focus({
-preventScroll: true
-});
 }));
 }));
-}
-g$("hsV").hidden = !V3();
-gan("moi");
-gan("hs");
 })();</script></body></html>
