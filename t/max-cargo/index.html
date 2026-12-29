@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cách tính lượng hàng tối đa tàu Capesize · @hieuatsea</title>
+
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hieunguyen.net">
+<meta property="og:title" content="Cách tính lượng hàng tối đa tàu Capesize">
+<meta property="og:description" content="Đọc hướng dẫn chuyến mới, tính lượng hàng tối đa, chia hàng xuống 9 hầm và điền bảng xếp hàng sơ bộ.">
+<meta property="og:url" content="https://hieunguyen.net/t/max-cargo/">
+<style>body {
+  background: #0a1628;
+  color: #e8edf4;
+  line-height: 1.6;
+  margin: 0;
+  padding: 48px 22px;
+  font-family: "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  text-align: center
+}
+a {
+  color: #d4a95a;
+  font-weight: 700
+}</style>
+</head>
+<body>
+<div id="mo"><p>Đang mở video trên YouTube…</p>
+<p><a href="https://youtu.be/RKzvKIltTSc">Bấm vào đây nếu trang không tự chuyển</a></p></div>
+<script>(function() {
+var MA = "video-max-cargo", DICH = "https://youtu.be/RKzvKIltTSc", MO_LUC = "", di = false, q = null, dem = true;
+var som = MO_LUC && Date.now() < Date.parse(MO_LUC);
+function sang() {
+if (di || som) return;
+di = true;
+location.replace(DICH);
+}
+try {
+q = new URLSearchParams(location.search);
+if (q.has("notrack")) localStorage.setItem("hn_notrack", "1"); else if (q.has("track")) localStorage.removeItem("hn_notrack");
+if (localStorage.getItem("hn_notrack") === "1") dem = false;
+} catch (e) {}
+if (!/(^|\.)hieunguyen\.net$/.test(location.hostname)) dem = false;
+if (!dem) {
+sang();
+return;
+}
+var ga = document.createElement("script");
+ga.async = 1;
+ga.src = "https://www.googletagmanager.com/gtag/js?id=G-TNVKB32ZPK";
+document.head.appendChild(ga);
+window.dataLayer = window.dataLayer || [];
+window.gtag = function() {
+dataLayer.push(arguments);
+};
+gtag("js", new Date);
+gtag("config", "G-TNVKB32ZPK");
+gtag("event", "mo_tai_lieu", {
+file_name: MA,
+form_location: q && q.get("tu") || "pdf",
+transport_type: "beacon",
+event_callback: sang,
+event_timeout: 2500
+});
+setTimeout(sang, 3e3);
+})();</script>
+</body>
+</html>
