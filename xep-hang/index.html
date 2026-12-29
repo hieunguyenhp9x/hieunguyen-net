@@ -423,7 +423,8 @@ dialog .dy input {
 #moi p {
   margin: 8px 0
 }
-#moi input[type=email] {
+#moi input[type=email],
+#moi input[type=text] {
   font-size: 16px;
   min-height: 40px
 }
@@ -513,7 +514,7 @@ dialog .dy input {
 <section class="pn" id="rs"><h2>Kết quả</h2><div id="dr"></div><table id="res"></table><ul id="chk"></ul></section>
 <section class="pn" id="low"><div class="tabs" id="t2"></div><div id="g"></div></section></main>
 <dialog id="dlg"><form method="dialog"><h3>Lưu bài xếp hàng</h3><p>File lưu về máy của bạn, lần sau bấm "Mở file" để làm tiếp.</p><label for="nm">Tên bài</label><input type="text" id="nm"><div class="bt"><button class="k" value="ok">Lưu file</button><button value="no" formnovalidate>Đóng</button></div></form></dialog>
-<dialog id="moi" aria-labelledby="moiT"><form id="moiF" novalidate><h3 id="moiT">Nhận thêm bài tập qua email</h3><p id="moiP">Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.</p><label for="moiE">Email</label><input type="email" id="moiE" name="email" autocomplete="email" placeholder="ban@gmail.com"><div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div><label class="dy"><input type="checkbox" name="dongY"><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label><p id="moiL" class="no" role="alert" hidden></p><div class="bt"><button class="k" type="submit">Nhận qua email</button><button type="button" id="moiD">Để sau</button></div></form><div id="moiX" hidden><h3 id="moiXT">Mình đã nhận được email</h3><p id="moiXP">Khi có bài mới, mình gửi vào email này cho anh em. Giờ anh em tập tiếp nhé.</p><div class="bt"><button class="k" type="button" id="moiK">Tập tiếp</button></div></div></dialog>
+<dialog id="moi" aria-labelledby="moiT"><form id="moiF" novalidate><h3 id="moiT">Nhận thêm bài tập qua email</h3><p id="moiP">Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.</p><label for="moiN">Tên</label><input type="text" id="moiN" name="ten" autocomplete="given-name" maxlength="40" placeholder="Không bắt buộc"><label for="moiE">Email</label><input type="email" id="moiE" name="email" autocomplete="email" placeholder="ban@gmail.com"><div class="hp" aria-hidden="true"><input type="text" name="hn_hp_7q" tabindex="-1" autocomplete="new-password"></div><label class="dy"><input type="checkbox" name="dongY"><span>Tôi đồng ý nhận tài liệu và thư từ SpeakAtSea, theo <a href="/privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>.</span></label><p id="moiL" class="no" role="alert" hidden></p><div class="bt"><button class="k" type="submit">Nhận qua email</button><button type="button" id="moiD">Để sau</button></div></form><div id="moiX" hidden><h3 id="moiXT">Mình đã nhận được email</h3><p id="moiXP">Khi có bài mới, mình gửi vào email này cho anh em. Giờ anh em tập tiếp nhé.</p><div class="bt"><button class="k" type="button" id="moiK">Tập tiếp</button></div></div></dialog>
 <script>(function(root) {
 const G = 9.80665, L = 296, MID = 148, KEEL = .036;
 const RHO = {
@@ -2348,7 +2349,7 @@ var CHU = {
 bai: [ "Nhận thêm bài tập qua email", "Anh em để lại email, khi có bài tập xếp hàng, tài liệu hoặc công cụ mới, mình gửi cho anh em. Không để lại cũng không sao, công cụ vẫn dùng bình thường.", "Nhận qua email" ],
 hs: [ "Nhận hồ sơ tàu Capesize", "Anh em để lại email, mình gửi link hồ sơ tàu qua thư. File PDF 37 trang, 3.9 MB, gồm hướng dẫn chuyến mẫu, form Pre-SP để trống, 2 bảng điền mẫu, bảng thủy tĩnh và bảng hầm.", "Gửi hồ sơ vào email" ]
 }, kieu = "bai";
-var d = document.getElementById("moi"), f = document.getElementById("moiF"), x = document.getElementById("moiX"), loi = document.getElementById("moiL"), em = f.email, dy = f.dongY, bt = f.querySelector(".k");
+var d = document.getElementById("moi"), f = document.getElementById("moiF"), x = document.getElementById("moiX"), loi = document.getElementById("moiL"), em = f.email, tn = f.ten, dy = f.dongY, bt = f.querySelector(".k");
 function ga(ev, o) {
 try {
 if (window.gtag) gtag("event", ev, Object.assign({
@@ -2401,11 +2402,15 @@ d.close();
 document.getElementById("moiK").onclick = function() {
 d.close();
 };
-em.addEventListener("focus", (function() {
+var bd = 0;
+[ tn, em ].forEach((function(i) {
+i.addEventListener("focus", (function() {
+if (!bd) {
+bd = 1;
 ga("form_start");
-}), {
-once: true
-});
+}
+}));
+}));
 function bao(s) {
 loi.textContent = s;
 loi.hidden = !s;
@@ -2415,7 +2420,7 @@ var o = {
 id: (Date.now().toString(36) + Math.random().toString(36).slice(2) + "x0x0x0x0").slice(0, 20),
 trang: location.pathname,
 email: e,
-ten: "bạn",
+ten: ten(),
 f: {
 file_dau_tien: kieu === "hs" ? HS : TRACK,
 ngon_ngu: "vi",
@@ -2440,6 +2445,9 @@ headers: {
 }).catch((function() {}));
 } catch (e) {}
 };
+}
+function ten() {
+return tn.value.replace(/\s+/g, " ").trim() || "bạn";
 }
 function g$(i) {
 return document.getElementById(i);
@@ -2466,7 +2474,7 @@ function guiML(e) {
 if (LOCAL) return Promise.resolve(true);
 var fd = new FormData;
 fd.append("fields[email]", e);
-fd.append("fields[name]", "bạn");
+fd.append("fields[name]", ten());
 fd.append("fields[qua_v]", "xep-hang");
 fd.append("ml-submit", "1");
 fd.append("anticsrf", "true");
@@ -2492,7 +2500,7 @@ var b = duPhong(e);
 b("dau");
 var fd = new FormData;
 fd.append("email_address", e);
-fd.append("fields[first_name]", "bạn");
+fd.append("fields[first_name]", ten());
 fd.append("fields[file_dau_tien]", kieu === "hs" ? HS : TRACK);
 fd.append("fields[ngon_ngu]", "vi");
 fd.append("fields[nguon]", NG);
