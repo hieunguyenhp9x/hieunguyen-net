@@ -154,6 +154,18 @@ nav .links a {
 nav .links a:hover {
   color: var(--gold-light)
 }
+nav .links a.nav-sl {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800
+}
+nav .links a.nav-sl:hover {
+  background: var(--gold-light);
+  color: var(--navy)
+}
 .lang-tab {
   flex: none;
   cursor: pointer;
@@ -190,6 +202,18 @@ nav .links a:hover {
   nav .links a {
     margin-left: 14px;
     font-size: 12.5px
+  }
+  nav .links {
+    display: flex;
+    align-items: center
+  }
+  nav .links a {
+    flex: none
+  }
+  nav .links a.nav-sl {
+    order: -1;
+    margin-left: 0;
+    padding: 6px 12px
   }
   nav .links {
     -webkit-mask-image: linear-gradient(to right, #000 82%, transparent 100%);
@@ -1354,6 +1378,7 @@ footer .tool-link + .tool-link {
     <div class="nav-right">
       <div class="links">
         <a href="#app">SpeakAtSea</a>
+        <a class="nav-sl" data-starlink href="https://starlink.hieuatsea.com/?utm_source=web&amp;utm_medium=trang&amp;utm_campaign=trang-chu&amp;utm_content=nut-menu">Starlink</a>
         <a href="#free"><span class="lg-en">Free tools</span><span class="lg-vi">Công cụ miễn phí</span></a>
         <a href="#story"><span class="lg-en">My Journey</span><span class="lg-vi">Hành trình</span></a>
         <a href="#channel"><span class="lg-en">Channel</span><span class="lg-vi">Kênh</span></a>
@@ -2378,6 +2403,14 @@ dungXoay();
 }));
 [ "pointerdown", "mouseenter" ].forEach((function(ev) {
 side.addEventListener(ev, dungXoay);
+}));
+document.querySelectorAll("[data-starlink]").forEach((function(a) {
+a.addEventListener("click", (function() {
+ga("starlink_click", {
+file_name: "trang-chu",
+form_location: "menu"
+});
+}));
 }));
 document.querySelectorAll("[data-app]").forEach((function(a) {
 a.addEventListener("click", (function() {
